@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>云销 CRM · 新一代企业客户管理平台</title>
+<style>
+  :root{
+    --primary:#4F46E5; --primary-light:#EEF2FF;
+    --accent:#7C3AED; --success:#10B981;
+    --bg:#F8FAFC; --card:#FFFFFF; --border:#E2E8F0;
+    --t1:#0F172A; --t2:#64748B; --t3:#94A3B8;
+    --grad:linear-gradient(135deg,#4F46E5,#7C3AED);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--t1);line-height:1.6}
+
+  /* ===== 导航 ===== */
+  nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+  .nav-inner{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:32px;padding:14px 24px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px}
+  .logo-mark{width:34px;height:34px;border-radius:10px;background:var(--grad);display:flex;align-items:center;justify-content:center;color:#fff;font-size:17px;box-shadow:0 4px 10px rgba(79,70,229,.35)}
+  .nav-links{display:flex;gap:26px;flex:1}
+  .nav-links a{color:var(--t2);text-decoration:none;font-size:14px;font-weight:500}
+  .nav-links a:hover{color:var(--primary)}
+  .nav-cta{display:flex;gap:12px;align-items:center}
+  .btn-ghost{background:none;border:1px solid var(--border);color:var(--t1);padding:8px 18px;border-radius:8px;font-size:14px;cursor:pointer}
+  .btn-ghost:hover{border-color:var(--primary);color:var(--primary)}
+  .btn-primary{background:var(--grad);border:none;color:#fff;padding:9px 20px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;box-shadow:0 4px 12px rgba(79,70,229,.3)}
+  .btn-primary:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(79,70,229,.4)}
+
+  /* ===== Hero ===== */
+  .hero{max-width:1120px;margin:0 auto;padding:72px 24px 48px;display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+  .hero h1{font-size:44px;line-height:1.2;font-weight:800;letter-spacing:-1px}
+  .hero h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p.sub{font-size:17px;color:var(--t2);margin:18px 0 28px;max-width:480px}
+  .hero-btns{display:flex;gap:14px}
+  .hero-stats{display:flex;gap:36px;margin-top:36px}
+  .hero-stats .num{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
+  .hero-stats .lbl{font-size:13px;color:var(--t2)}
+
+  /* Hero 右侧 mini 聊天卡片 */
+  .hero-card{background:var(--card);border:1px solid var(--border);border-radius:16px;box-shadow:0 12px 40px rgba(15,23,42,.18);overflow:hidden}
+  .hero-card .hd{background:var(--grad);padding:14px 16px;color:#fff;display:flex;align-items:center;gap:10px}
+  .hero-card .hd .dot{width:8px;height:8px;border-radius:50%;background:var(--success);box-shadow:0 0 0 4px rgba(16,185,129,.25)}
+  .hero-card .hd .t{font-size:14px;font-weight:600}
+  .hero-card .hd .s{font-size:11px;opacity:.8}
+  .hero-card .bd{padding:16px;display:flex;flex-direction:column;gap:12px}
+  .mc{display:flex;gap:8px;align-items:flex-end}
+  .mc .bub{max-width:84%;padding:9px 12px;font-size:13px;border-radius:14px}
+  .mc.ai .bub{background:#fff;border:1px solid var(--border);border-top-left-radius:4px;color:var(--t1)}
+  .mc.user{flex-direction:row-reverse}
+  .mc.user .bub{background:var(--primary);color:#fff;border-top-right-radius:4px}
+  .quote-mini{background:var(--primary-light);border-left:4px solid var(--primary);border-radius:10px;padding:10px 12px;font-size:13px}
+  .quote-mini .p{font-weight:600}
+  .quote-mini .pr{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--primary);margin:4px 0 2px}
+  .quote-mini .d{font-size:11px;color:var(--t2)}
+
+  /* ===== 信任条 ===== */
+  .trust{background:#fff;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:18px 0}
+  .trust-inner{max-width:1120px;margin:0 auto;display:flex;justify-content:space-between;padding:0 24px;color:var(--t2);font-size:14px}
+  .trust-inner b{color:var(--primary)}
+
+  /* ===== 区块 ===== */
+  .section{max-width:1120px;margin:0 auto;padding:64px 24px}
+  .section .sec-title{text-align:center;font-size:32px;font-weight:800;margin-bottom:8px}
+  .section .sec-sub{text-align:center;color:var(--t2);margin-bottom:44px}
+  .feat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .feat{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:24px;transition:.18s}
+  .feat:hover{box-shadow:0 4px 12px rgba(15,23,42,.08);transform:translateY(-2px)}
+  .feat .icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:14px}
+  .feat h3{font-size:16px;margin-bottom:8px}
+  .feat p{font-size:13px;color:var(--t2)}
+
+  .flow{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:step}
+  .step{position:relative;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:28px 24px 24px;padding-top:36px}
+  .step::before{counter-increment:step;content:counter(step);position:absolute;top:-14px;left:24px;width:28px;height:28px;border-radius:50%;background:var(--grad);color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(79,70,229,.35)}
+  .step h3{font-size:16px;margin-bottom:8px}
+  .step p{font-size:13px;color:var(--t2)}
+
+  .cta-band{background:var(--grad);border-radius:20px;padding:48px;text-align:center;color:#fff;max-width:1120px;margin:0 auto 64px}
+  .cta-band h2{font-size:28px;font-weight:800;margin-bottom:10px}
+  .cta-band p{opacity:.9;margin-bottom:24px}
+  .btn-white{background:#fff;border:none;color:var(--primary);padding:12px 28px;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer}
+
+  footer{border-top:1px solid var(--border);background:#fff;padding:32px 24px;color:var(--t3);font-size:13px}
+  .foot-inner{max-width:1120px;margin:0 auto;display:flex;justify-content:space-between;align-items:center}
+
+  /* ===== 聊天浮窗 ===== */
+  .chat-wrap{position:fixed;right:24px;bottom:24px;z-index:100;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+  .trig{width:56px;height:56px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;color:#fff;cursor:pointer;box-shadow:0 8px 20px rgba(79,70,229,.4);position:relative}
+  .trig .badge{position:absolute;top:-4px;right:-4px;width:20px;height:20px;border-radius:50%;background:#F43F5E;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid #fff}
+  .chat{width:380px;height:560px;background:#fff;border-radius:16px;box-shadow:0 12px 40px rgba(15,23,42,.18);display:flex;flex-direction:column;overflow:hidden}
+  .chat-head{height:56px;flex:0 0 56px;background:var(--grad);display:flex;align-items:center;padding:0 12px 0 16px;color:#fff}
+  .ai-avatar{width:32px;height:32px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 3px rgba(255,255,255,.25);margin-right:10px}
+  .head-title{font-size:14px;font-weight:600;line-height:18px}
+  .head-sub{font-size:10px;opacity:.85;display:flex;align-items:center;gap:5px}
+  .status-dot{width:8px;height:8px;border-radius:50%;background:var(--success);animation:pulse 2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(16,185,129,.6)}70%{box-shadow:0 0 0 7px rgba(16,185,129,0)}100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}}
+  .head-icons{margin-left:auto;display:flex;gap:4px}
+  .head-btn{width:26px;height:26px;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;cursor:pointer}
+  .head-btn:hover{background:rgba(255,255,255,.2)}
+
+  .chat-body{flex:1;background:var(--bg);overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+  .date-div{display:flex;align-items:center;gap:10px;margin:2px 0 4px}
+  .date-div::before,.date-div::after{content:"";flex:1;height:1px;background:var(--border)}
+  .date-div span{font-size:11px;color:var(--t3)}
+  .msg{display:flex;gap:8px;align-items:flex-end}
+  .msg .avatar{width:28px;height:28px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;flex:0 0 28px}
+  .bubble{max-width:78%;padding:9px 12px;font-size:14px;line-height:20px;border-radius:16px}
+  .msg.ai .bubble{background:#fff;border:1px solid var(--border);border-top-left-radius:4px;color:var(--t1)}
+  .msg.user{flex-direction:row-reverse}
+  .msg.user .bubble{background:var(--primary);color:#fff;border-top-right-radius:4px;text-align:left}
+  .time{font-size:10px;color:var(--t3);margin-top:3px}
+  .msg.user .time{text-align:right}
+
+  .quote{max-width:88%;background:#fff;border:1px solid var(--border);border-left:4px solid var(--primary);border-radius:12px;padding:12px;box-shadow:0 1px 2px rgba(15,23,42,.06)}
+  .quote .prod{display:flex;align-items:center;justify-content:space-between}
+  .quote .prod-name{font-size:14px;font-weight:600}
+  .tag-promo{background:#D1FAE5;color:#047857;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px}
+  .quote .price{display:flex;align-items:baseline;gap:8px;margin:8px 0 6px}
+  .quote .final{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}
+  .quote .orig{font-size:12px;color:var(--t3);text-decoration:line-through;font-variant-numeric:tabular-nums}
+  .quote .detail{border-top:1px dashed var(--border);margin-top:6px;padding-top:8px;font-size:12px;color:var(--t2);display:flex;flex-direction:column;gap:4px}
+  .quote .d-row{display:flex;align-items:center;justify-content:space-between}
+  .quote .d-row .amt{font-variant-numeric:tabular-nums}
+  .quote .d-row.disc{color:#047857;font-weight:500}
+  .quote .d-row.total{border-top:1px solid var(--border);margin-top:2px;padding-top:6px;font-weight:600;color:var(--t1)}
+  .quote .d-row.total .amt{font-size:14px}
+  .quote .foot{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
+  .quote .valid{font-size:10px;color:var(--t3)}
+  .quote .accept{height:30px;padding:0 14px;border:none;border-radius:8px;background:var(--primary);color:#fff;font-size:13px;font-weight:500;cursor:pointer}
+
+  .qc-tip{display:flex;align-items:center;gap:8px;background:#ECFDF5;border:1px solid #A7F3D0;border-radius:10px;padding:8px 12px;font-size:12px;color:#047857;max-width:88%}
+  .transfer{display:flex;align-items:center;gap:8px;justify-content:center;align-self:center;background:#F1F5F9;color:#475569;font-size:12px;border-radius:999px;padding:7px 14px;max-width:88%}
+  .transfer .spin{width:12px;height:12px;border-radius:50%;border:2px solid #CBD5E1;border-top-color:var(--primary);animation:rot .8s linear infinite}
+  @keyframes rot{to{transform:rotate(360deg)}}
+
+  .typing{display:flex;gap:8px;align-items:flex-end}
+  .typing .dots{background:#fff;border:1px solid var(--border);border-top-left-radius:4px;border-radius:16px;padding:12px 14px;display:flex;gap:5px}
+  .typing .dots span{width:6px;height:6px;border-radius:50%;background:var(--t3);animation:up .3s infinite alternate}
+  .typing .dots span:nth-child(2){animation-delay:.1s}
+  .typing .dots span:nth-child(3){animation-delay:.2s}
+  @keyframes up{from{transform:translateY(0);opacity:.5}to{transform:translateY(-4px);opacity:1}}
+
+  .quickbar{border-top:1px solid var(--border);background:#fff;display:flex;gap:8px;flex-wrap:wrap;padding:10px 12px}
+  .pill{height:28px;padding:0 12px;border:1px solid #E0E7FF;border-radius:999px;background:var(--primary-light);color:var(--primary);font-size:12px;font-weight:500;cursor:pointer}
+  .pill:hover{background:#E0E7FF}
+  .chat-foot{flex:0 0 60px;border-top:1px solid var(--border);background:#fff;display:flex;align-items:center;padding:0 12px;gap:8px}
+  .inp-round{flex:1;height:36px;border-radius:999px;border:1px solid var(--border);background:#F1F5F9;padding:0 14px;font-size:14px;outline:none}
+  .inp-round:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(79,70,229,.12);background:#fff}
+  .send{width:32px;height:32px;border:none;border-radius:50%;background:var(--grad);color:#fff;font-size:15px;cursor:pointer;flex:0 0 32px}
+</style>
+</head>
+<body>
+
+  <!-- ===== 导航 ===== -->
+  <nav>
+    <div class="nav-inner">
+      <div class="logo"><span class="logo-mark">✨</span>云销 CRM</div>
+      <div class="nav-links"><a href="#">产品</a><a href="#">解决方案</a><a href="#">客户案例</a><a href="#">定价</a></div>
+      <div class="nav-cta"><button class="btn-ghost">登录</button><button class="btn-primary">免费试用</button></div>
+    </div>
+  </nav>
+
+  <!-- ===== Hero ===== -->
+  <header class="hero">
+    <div>
+      <h1>让每一次跟进<br>都更接近 <span class="grad">成交</span></h1>
+      <p class="sub">云销 CRM 覆盖客户管理、订单同步、销售漏斗与数据分析，对接抖音、拼多多、淘宝与企业微信。24 小时在线的 AI 顾问，随时为您解答、推荐版本、生成报价。</p>
+      <div class="hero-btns"><button class="btn-primary">立即试用 →</button><button class="btn-ghost">观看演示</button></div>
+      <div class="hero-stats">
+        <div><div class="num">500+</div><div class="lbl">企业选择</div></div>
+        <div><div class="num">98%</div><div class="lbl">客户续费</div></div>
+        <div><div class="num">3 大</div><div class="lbl">电商平台对接</div></div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="hd"><span class="dot"></span><div><div class="t">云销智能顾问</div><div class="s">在线 · 秒回</div></div></div>
+      <div class="bd">
+        <div class="mc ai"><div class="bub">您好！我是云销智能顾问，很高兴为您服务。</div></div>
+        <div class="mc user"><div class="bub">我们是 80 人电商团队，想了解 CRM 报价</div></div>
+        <div class="mc ai"><div class="bub">好的，为您推荐「云销 CRM 电商版」：</div></div>
+        <div class="quote-mini">
+          <div class="p">云销 CRM 电商版 <span style="background:#D1FAE5;color:#047857;font-size:10px;padding:1px 6px;border-radius:999px">限时 9 折</span></div>
+          <div class="pr">¥57,600<span style="font-size:12px;color:#94A3B8;text-decoration:line-through;margin-left:6px">¥64,000</span>/年</div>
+          <div class="d">80 人 × ¥800 · 批量折扣 · 送 3 个月增值包</div>
+        </div>
+        <div class="mc user"><div class="bub">好的，帮我预约个演示吧</div></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== 信任条 ===== -->
+  <div class="trust"><div class="trust-inner">
+    <span>对接 <b>抖音/拼多多/淘宝/企微</b></span>
+    <span>数据 <b>银行级加密</b></span>
+    <span>支持 <b>私有化部署</b></span>
+    <span>7×24 <b>AI 顾问在线</b></span>
+  </div></div>
+
+  <!-- ===== 功能 ===== -->
+  <section class="section">
+    <div class="sec-title">一个平台，管好销售全流程</div>
+    <div class="sec-sub">客户管理 · 订单同步 · 销售漏斗 · 智能顾问</div>
+    <div class="feat-grid">
+      <div class="feat"><div class="icon" style="background:var(--primary-light)">🤖</div><h3>AI 智能顾问</h3><p>24 小时在线，自动解答产品问题、推荐版本、生成报价，从不错过任何意向。</p></div>
+      <div class="feat"><div class="icon" style="background:#E0F2FE">💰</div><h3>电商订单同步</h3><p>抖音、拼多多、淘宝订单实时同步，售后一体化管理，库存自动预警。</p></div>
+      <div class="feat"><div class="icon" style="background:#D1FAE5">🛡</div><h3>销售漏斗</h3><p>线索→跟进→成交全流程可视化，主管看板定位流失环节，持续优化。</p></div>
+      <div class="feat"><div class="icon" style="background:#FEF3C7">🤝</div><h3>安全合规</h3><p>数据加密存储、操作审计留痕，支持私有化部署，满足企业合规要求。</p></div>
+    </div>
+  </section>
+
+  <!-- ===== 工作流 ===== -->
+  <section class="section" style="padding-top:0">
+    <div class="sec-title">三步上手，当天开始跟单</div>
+    <div class="sec-sub">导入 → 跟进 → 成交</div>
+    <div class="flow">
+      <div class="step"><h3>导入客户</h3><p>一键导入现有客户，或接入电商订单自动建档，无需手动录入。</p></div>
+      <div class="step"><h3>跟进转化</h3><p>AI 协助跟单，自动提醒待跟进客户，起草回复，销售只跟值得跟的人。</p></div>
+      <div class="step"><h3>成交分析</h3><p>漏斗看板 + 成交报表，一眼看清哪里流失，哪里值得加大投入。</p></div>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <div class="cta-band">
+    <h2>免费试用云销 CRM，14 天全功能</h2>
+    <p>现在注册，AI 顾问立即为您服务，2 小时完成上线</p>
+    <button class="btn-white">免费试用 →</button>
+  </div>
+
+  <!-- ===== 页脚 ===== -->
+  <footer><div class="foot-inner">
+    <span>© 2026 云启科技 · 云销 CRM</span>
+    <span>产品 | 解决方案 | 客户案例 | 联系我们</span>
+  </div></footer>
+
+  <!-- ===== 聊天浮窗（演示默认展开） ===== -->
+  <div class="chat-wrap">
+    <div class="chat">
+      <div class="chat-head">
+        <div class="ai-avatar">✨</div>
+        <div>
+          <div class="head-title">云销智能顾问</div>
+          <div class="head-sub"><span class="status-dot"></span>在线 · 秒回</div>
+        </div>
+        <div class="head-icons"><div class="head-btn">–</div><div class="head-btn">✕</div></div>
+      </div>
+      <div class="chat-body">
+        <div class="date-div"><span>今天</span></div>
+        <div class="msg ai">
+          <div class="avatar">✨</div>
+          <div><div class="bubble">您好！我是云销智能顾问，很高兴为您服务。请问您想了解哪款产品？</div><div class="time">09:31</div></div>
+        </div>
+        <div class="msg user">
+          <div><div class="bubble">我们公司 80 人，想了解一下「云启 Pro 企业版」的报价</div><div class="time">09:32</div></div>
+        </div>
+        <div class="msg ai">
+          <div class="avatar">✨</div>
+          <div><div class="bubble">好的！为了给您精准报价，方便告诉我贵司主要用于什么业务场景吗？大概有多少同事会使用？</div><div class="time">09:32</div></div>
+        </div>
+        <div class="msg user">
+          <div><div class="bubble">主要用于销售团队的客户管理，全公司 80 人都会用到</div><div class="time">09:32</div></div>
+        </div>
+        <div class="msg ai">
+          <div class="avatar">✨</div>
+          <div><div class="bubble">明白了，已根据您的采购规模生成专属方案 👇</div><div class="time">09:33</div></div>
+        </div>
+        <div class="msg ai">
+          <div class="quote">
+            <div class="prod"><span class="prod-name">云启 Pro 企业版</span><span class="tag-promo">限时 9 折</span></div>
+            <div class="price"><span class="final">¥129,600</span><span class="orig">¥144,000</span></div>
+            <div class="detail">
+              <div class="d-row"><span>80 人 × ¥1,800 / 人</span><span class="amt">¥144,000</span></div>
+              <div class="d-row disc"><span>批量折扣（50–100 人）· 9 折</span><span class="amt">−¥14,400</span></div>
+              <div class="d-row total"><span>折后总价</span><span class="amt">¥129,600</span></div>
+            </div>
+            <div class="foot"><span class="valid">有效期至 2026-09-30</span><button class="accept">接受报价</button></div>
+          </div>
+        </div>
+        <div class="msg user">
+          <div><div class="bubble">这个价格还能再优惠一点吗？</div><div class="time">09:33</div></div>
+        </div>
+        <div class="msg ai">
+          <div class="avatar">✨</div>
+          <div><div class="bubble">可以的～针对 50–100 人的团队，已自动叠加「批量折扣」9 折：80 × ¥1,800 ＝ ¥144,000，折后 ¥129,600，帮您省下 ¥14,400。今天确认可锁定活动价，月底前有效～</div><div class="time">09:34</div></div>
+        </div>
+        <div class="msg ai">
+          <div class="avatar">✨</div>
+          <div><div class="qc-tip">🛡 已完成质检，本段报价合规、表述准确。</div><div class="time">09:34</div></div>
+        </div>
+        <div class="transfer"><span class="spin"></span>正在为您转接人工顾问…</div>
+        <div class="typing">
+          <div class="avatar">✨</div>
+          <div class="dots"><span></span><span></span><span></span></div>
+        </div>
+      </div>
+      <div class="quickbar"><button class="pill">查看报价</button><button class="pill">预约演示</button><button class="pill">人工咨询</button></div>
+      <div class="chat-foot">
+        <input class="inp-round" placeholder="输入消息咨询…">
+        <button class="send">➤</button>
+      </div>
+    </div>
+    <div class="trig"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><div class="badge">2</div></div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,36 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# ---- 环境变量 / 密钥（严禁上传）----
+.env
+.env.local
+.env.production
+.env.development
+!.env.example
+
+# ---- 数据库（开发本地生成，启动自动建）----
+*.db
+*.sqlite3
+chroma_db/
+
+# ---- Node / 前端 ----
+node_modules/
+dist/
+build/
+*.local
+*.tsbuildinfo
+
+# ---- 运行时上传目录 ----
+uploads/
+
+# ---- 编辑器 / 系统 ----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log

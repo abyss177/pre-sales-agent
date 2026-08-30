@@ -1,0 +1,12 @@
+fastapi>=0.110
+uvicorn[standard]
+sqlalchemy>=2.0
+aiosqlite
+pydantic>=2.5
+pydantic-settings
+PyJWT
+bcrypt
+openai>=1.30
+langgraph>=0.2
+python-multipart
+httpx
